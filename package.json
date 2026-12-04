@@ -7,12 +7,12 @@
     },
     "dependencies": {
         "@statamic/cms": "file:./vendor/statamic/cms/resources/dist-package",
-        "@tailwindcss/vite": "^4.2.4",
-        "tailwindcss": "^4.2.4"
+        "tailwindcss": "^4.3.5"
     },
     "devDependencies": {
-        "laravel-vite-plugin": "^2.0.0",
-        "prettier": "^3.8.3",
-        "vite": "^7.0.4"
+        "@tailwindcss/vite": "^4.3.5",
+        "laravel-vite-plugin": "^3.2.1",
+        "prettier": "^3.10.1",
+        "vite": "^8.4.1"
     }
 }

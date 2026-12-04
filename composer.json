@@ -13,8 +13,8 @@
         }
     },
     "require": {
-        "statamic/cms": "^6.0",
-        "getbrevo/brevo-php": "^4.0",
+        "statamic/cms": "^6.44",
+        "getbrevo/brevo-php": "^6.0",
         "pixelfear/composer-dist-plugin": "^0.1.6"
     },
     "require-dev": {

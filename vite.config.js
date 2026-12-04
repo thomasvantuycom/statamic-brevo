@@ -9,8 +9,8 @@ export default defineConfig({
         tailwindcss(),
         laravel({
             input: [
-                'resources/js/addon.js',
-                'resources/css/addon.css'
+                'resources/js/cp.js',
+                'resources/css/cp.css'
             ],
             publicDirectory: 'resources/dist',
         }),
