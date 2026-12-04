@@ -39,10 +39,10 @@ Use **Attribute Fields** to map submitted form values to Brevo contact attribute
 
 For example:
 
-| Form field | Brevo attribute |
-| --- | --- |
-| `first_name` | `FIRSTNAME` |
-| `last_name` | `LASTNAME` |
+| Form field   | Brevo attribute |
+| ------------ | --------------- |
+| `first_name` | `FIRSTNAME`     |
+| `last_name`  | `LASTNAME`      |
 
 Attribute mappings are optional. If none are configured, the contact is still created using the selected lists and email address.
 
