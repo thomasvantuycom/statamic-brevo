@@ -1,6 +1,6 @@
 name: Run Tests
 
-on: # zizmor: ignore[concurrency-limits]
+on:
   push:
     branches:
       - main
