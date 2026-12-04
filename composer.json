@@ -18,7 +18,7 @@
     },
     "require-dev": {
         "orchestra/testbench": "^10.8 || ^11.0",
-        "phpunit/phpunit": "^11.5.3 || ^12.0",
+        "phpunit/phpunit": "^12.0",
         "laravel/pint": "^1.29"
     },
     "config": {
