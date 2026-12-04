@@ -319,9 +319,9 @@ class BrevoConnectorTest extends TestCase
                 ],
             ]);
 
-        $connector = new BrevoConnector(
+        $connector = (new BrevoConnector(
             $this->createStub(Brevo::class)
-        )->forForm($form);
+        ))->forForm($form);
 
         $jobs = $connector->finalized($form->makeSubmission());
 
