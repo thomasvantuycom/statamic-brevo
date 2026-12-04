@@ -14,8 +14,7 @@
     },
     "require": {
         "statamic/cms": "^6.44",
-        "getbrevo/brevo-php": "^6.0",
-        "pixelfear/composer-dist-plugin": "^0.1.6"
+        "getbrevo/brevo-php": "^6.0"
     },
     "require-dev": {
         "orchestra/testbench": "^10.8 || ^11.0",
@@ -24,16 +23,10 @@
     },
     "config": {
         "allow-plugins": {
-            "pixelfear/composer-dist-plugin": true
+            "php-http/discovery": false
         }
     },
     "extra": {
-        "download-dist": [
-            {
-                "url": "https://github.com/thomasvantuycom/statamic-brevo/releases/download/{$version}/dist.tar.gz",
-                "path": "resources/dist"
-            }
-        ],
         "statamic": {
             "name": "Brevo",
             "description": "Create Brevo contacts from form submissions.",
