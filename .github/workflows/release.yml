@@ -15,7 +15,9 @@ jobs:
     name: Create Release
     runs-on: ubuntu-latest
     environment: Releases
-    permissions: {} # all writes go through the App token; GITHUB_TOKEN needs no scopes
+    permissions:
+      contents: write
+
     steps:
       - name: Resolve and validate version
         env:
@@ -36,18 +38,10 @@ jobs:
 
           echo "TAG=v$version" >> "$GITHUB_ENV"
 
-      - name: Get release bot token
-        id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
-          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-          permission-contents: write
-
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ steps.app-token.outputs.token }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           persist-credentials: true
 
       - name: Assert tag does not already exist
@@ -72,12 +66,10 @@ jobs:
 
       - name: Create the build commit
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          USER_ID="$(gh api "/users/${APP_SLUG}[bot]" --jq .id)"
-          git config user.name "${APP_SLUG}[bot]"
-          git config user.email "${USER_ID}+${APP_SLUG}[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add --force resources/dist
           git commit -m "Build assets for $TAG"
 
@@ -94,7 +86,7 @@ jobs:
 
       - name: Create release
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_NOTES: ${{ steps.changelog.outputs.text }}
           IS_DEFAULT_BRANCH: ${{ github.ref_name == github.event.repository.default_branch }}
         run: |
